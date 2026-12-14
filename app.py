@@ -7,8 +7,6 @@ mon = [
 ]
 
 gio_hang = {}  # mã món -> số lượng trong giỏ
-
-
 def them_vao_gio(ma_mon, so_luong):
     if not isinstance(so_luong, int) or so_luong <= 0:
         return False
@@ -22,14 +20,28 @@ def them_vao_gio(ma_mon, so_luong):
             return True
 
     return False
-
-
 def xem_gio_hang():
-    pass
+    danh_sach = []
+    tong_tien_hang = 0
 
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                thanh_tien = item["gia"] * so_luong
+                tong_tien_hang += thanh_tien
+                danh_sach.append({
+                    "ma": ma_mon,
+                    "ten": item["ten"],
+                    "gia": item["gia"],
+                    "so_luong": so_luong,
+                    "thanh_tien": thanh_tien,
+                })
+                break
 
-def thanh_toan(tien_khach_dua):
-    pass
+    return {
+        "danh_sach": danh_sach,
+        "tong_tien_hang": tong_tien_hang,
+    }
 
 
 if __name__ == "__main__":
